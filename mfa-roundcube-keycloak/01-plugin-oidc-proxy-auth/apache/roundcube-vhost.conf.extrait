@@ -1,0 +1,20 @@
+# /etc/apache2/sites-available/default-ssl.conf (extrait) : serveur Roundcube
+<VirtualHost *:443>
+    ServerName webmail.example.lan
+    DocumentRoot /var/www/html
+
+    SSLEngine on
+    SSLCertificateFile    /etc/ssl/certs/webmail.example.lan.crt
+    SSLCertificateKeyFile /etc/ssl/private/webmail.example.lan.key
+
+    Alias /roundcube /var/lib/roundcube/public_html
+
+    # Défense en profondeur : le formulaire de connexion classique est masqué
+    # par le plugin, et les requêtes POST ne sont acceptées que depuis
+    # l'adresse autorisée (laboratoire). 192.0.2.10 = adresse d'exemple.
+    <Location "/roundcube/">
+        <Limit POST>
+            Require ip 192.0.2.10
+        </Limit>
+    </Location>
+</VirtualHost>

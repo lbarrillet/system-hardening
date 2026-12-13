@@ -1,0 +1,54 @@
+<?php
+
+// Configuration par défaut du plugin roundcube_oidc (version modifiée).
+// Copier en config.inc.php et renseigner les valeurs : ce fichier-là n'est
+// jamais versionné (voir .gitignore), les secrets viennent de l'environnement.
+
+$config = array();
+
+// ----------------- IMAP --------------------
+// Master password to fallback to in case the OIDC provider
+// does not supply a cleartext password
+$config['oidc_imap_master_password'] = '';
+
+// ----------- Cyrus Proxy Auth (MODIF) ---------------
+// Compte proxy déclaré dans Cyrus (imapd.conf).
+// Si renseigné, l'authentification IMAP utilise SASL PLAIN avec :
+//   authzid = utilisateur cible (issu d'OIDC), authcid = compte proxy, pass = mot de passe proxy
+// Laisser vide pour désactiver (retour au mot de passe maître ci-dessus)
+$config['oidc_proxy_user'] = '';
+$config['oidc_proxy_password'] = '';
+
+// Master user separator for Dovecot
+// https://doc.dovecot.org/configuration_manual/authentication/master_users/
+$config['oidc_master_user_separator'] = '*';
+
+// Master user to append after separator
+// Set to blank to not use a master user
+$config['oidc_config_master_user'] = '';
+
+// --------------- Provider ------------------
+// URL for OIDC
+$config['oidc_url'] = 'https://oidc.example.com';
+
+// Client ID already registered on the provider
+$config['oidc_client'] = 'client_id';
+
+// Client secret corresponding to the given client ID
+$config['oidc_secret'] = 'my_secret';
+
+// OIDC scope
+$config['oidc_scope'] = 'openid';
+
+// -------------- User Fields -----------------
+// Field for login UID. This may be an email ID
+$config['oidc_field_uid'] = 'mail';
+
+// Field for cleartext password
+$config['oidc_field_password'] = 'password';
+
+// Field for IMAP server
+$config['oidc_field_server'] = 'imap_server';
+
+// Alternative login page
+$config['oidc_login_page'] = '';

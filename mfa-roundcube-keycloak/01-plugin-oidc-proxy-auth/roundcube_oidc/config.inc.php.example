@@ -1,0 +1,30 @@
+<?php
+// /var/lib/roundcube/plugins/roundcube_oidc/config.inc.php
+// Exemple anonymisé : les secrets sont lus dans l'environnement du serveur web
+// (SetEnv dans un fichier Apache non versionné, ou coffre-fort / Ansible Vault).
+
+$config = array();
+
+// Plus de mot de passe IMAP codé en dur
+$config['oidc_imap_master_password'] = '';
+
+// Compte proxy Cyrus (voir ../cyrus/imapd.conf.extrait)
+$config['oidc_proxy_user']     = getenv('RC_OIDC_PROXY_USER') ?: 'proxyuser';
+$config['oidc_proxy_password'] = getenv('RC_OIDC_PROXY_PASSWORD');
+
+// Pas de « master user » Dovecot : on est sur Cyrus
+$config['oidc_master_user_separator'] = '';
+$config['oidc_config_master_user']    = '';
+
+// Fournisseur d'identité : Keycloak
+$config['oidc_url']    = 'https://keycloak.example.lan/realms/mail-lab';
+$config['oidc_client'] = 'roundcube';
+$config['oidc_secret'] = getenv('RC_OIDC_CLIENT_SECRET');
+$config['oidc_scope']  = 'openid';
+
+// L'identifiant IMAP est le nom d'utilisateur Keycloak, pas l'adresse mail
+$config['oidc_field_uid']      = 'preferred_username';
+$config['oidc_field_password'] = '';
+$config['oidc_field_server']   = '';
+
+$config['oidc_login_page'] = '';

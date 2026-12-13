@@ -1,0 +1,21 @@
+# /etc/imapd.conf (extrait) : serveurs Cyrus (backends et frontal Murder)
+#
+# Cyrus préfixe les options SASL par « sasl_ » dans ce fichier.
+
+# Mécanismes proposés : jetons OAuth2 pour le webmail, mot de passe conservé
+# pour les clients lourds et les comptes techniques
+sasl_mech_list: OAUTHBEARER XOAUTH2 PLAIN LOGIN
+
+# Fournisseur d'identité : découverte automatique des clés de signature (JWKS)
+sasl_oauth2_discovery_url: https://auth.example.lan/realms/mail/.well-known/openid-configuration
+
+# Le jeton doit avoir été émis pour Cyrus (champ « aud » du jeton)
+sasl_oauth2_audience: cyrus-imap
+sasl_oauth2_client_id: cyrus-imap
+
+# Champ du jeton qui donne le nom de la boîte aux lettres
+sasl_oauth2_user_claim: preferred_username
+
+# Signature et certificat TLS du fournisseur toujours vérifiés
+sasl_oauth2_verify_signature: yes
+sasl_oauth2_ssl_verify: yes

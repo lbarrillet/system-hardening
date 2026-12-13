@@ -1,0 +1,9 @@
+# /etc/imapd.conf (extrait) : serveur Cyrus IMAP
+#
+admins: cyrus sysadmin proxyuser
+#
+# proxyservers: proxyuser
+
+# Authentification des comptes : saslauthd, qui interroge l'annuaire LDAP
+sasl_pwcheck_method: saslauthd
+sasl_mech_list: PLAIN LOGIN

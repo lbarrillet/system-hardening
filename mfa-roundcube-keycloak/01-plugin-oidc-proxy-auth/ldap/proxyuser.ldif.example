@@ -1,0 +1,10 @@
+# Compte technique utilisé par Roundcube pour la délégation IMAP.
+# Le hachage se génère avec : slappasswd   (saisie interactive, rien dans l'historique)
+# Import : ldapadd -x -H ldap://localhost -D "cn=admin,dc=example,dc=lan" -W -f proxyuser.ldif
+dn: uid=proxyuser,ou=users,dc=example,dc=lan
+objectClass: inetOrgPerson
+cn: Proxy Roundcube
+sn: ProxyUser
+uid: proxyuser
+mail: proxyuser@example.lan
+userPassword: {SSHA}<hachage-genere-par-slappasswd>

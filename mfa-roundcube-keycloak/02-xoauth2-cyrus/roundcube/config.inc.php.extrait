@@ -1,0 +1,20 @@
+<?php
+// /etc/roundcube/config.inc.php (extrait) : support OAuth2 natif de Roundcube (1.5+)
+// Doc : https://github.com/roundcube/roundcubemail/wiki/Configuration:-OAuth2
+// Aucun plugin ni mot de passe partagé : Roundcube transmet le jeton à Cyrus (XOAUTH2).
+
+$config['oauth_provider']      = 'generic';
+$config['oauth_provider_name'] = 'Keycloak';
+$config['oauth_client_id']     = 'roundcube';
+$config['oauth_client_secret'] = getenv('RC_OAUTH_CLIENT_SECRET');
+
+$config['oauth_auth_uri']     = 'https://auth.example.lan/realms/mail/protocol/openid-connect/auth';
+$config['oauth_token_uri']    = 'https://auth.example.lan/realms/mail/protocol/openid-connect/token';
+$config['oauth_identity_uri'] = 'https://auth.example.lan/realms/mail/protocol/openid-connect/userinfo';
+$config['oauth_scope']        = 'openid profile email';
+
+// Champ utilisé comme identifiant IMAP (même valeur que sasl_oauth2_user_claim côté Cyrus)
+$config['oauth_identity_fields'] = ['preferred_username'];
+
+// Connexion directement via Keycloak, sans passer par le formulaire Roundcube
+$config['oauth_login_redirect'] = true;
